@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ANVI FASHION | Koleksi Lengkap Fashion 2026</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: { primary: '#2563eb', secondary: '#1e293b' }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        html { scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        @media (max-width: 768px) {
+            .mobile-bottom-sheet { border-radius: 24px 24px 0 0; max-height: 92vh; display: flex; flex-direction: column; }
+            .modal-scroll-area { overflow-y: auto; flex: 1; }
+        }
+    </style>
+</head>
+<body x-data="shopApp()" x-init="init()" class="bg-slate-50 text-slate-900 overflow-x-hidden" :class="{'overflow-hidden': cartOpen || detailOpen || payModal || mobMenuOpen}">
+
+    <a href="https://wa.me/6288220007296" target="_blank" class="fixed bottom-6 right-4 z-[99] bg-[#25D366] text-white w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-2xl md:text-3xl shadow-xl transition hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <nav class="fixed w-full z-50 glass-nav border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex-shrink-0 cursor-pointer" @click="goToPage('home')">
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tighter text-secondary">ANVI FASHION<span class="text-primary">.</span></h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+                    <a href="#" @click.prevent="goToPage('home')" class="hover:text-primary transition">Beranda</a>
+                    <a href="#produk" class="hover:text-primary transition">Katalog</a>
+                    <a href="#keunggulan" class="hover:text-primary transition">Mengapa Kami</a>
+                    <a href="#faq" class="hover:text-primary transition">FAQ</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="relative text-slate-600 p-2" @click="cartOpen = true">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span x-show="cart.length > 0" x-text="cartItemCount" class="absolute top-0 right-0 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full" x-cloak></span>
+                    </button>
+                    <button class="md:hidden text-slate-600 p-2" @click="mobMenuOpen = !mobMenuOpen">
+                        <i class="fa-solid" :class="mobMenuOpen ? 'fa-xmark' : 'fa-bars-staggered'"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div x-show="mobMenuOpen" x-cloak class="md:hidden bg-white border-b border-slate-100 px-6 py-8 space-y-4 shadow-xl">
+            <a href="#" @click.prevent="goToPage('home'); mobMenuOpen = false" class="block text-lg font-bold">Beranda</a>
+            <a href="#produk" @click="mobMenuOpen = false" class="block text-lg font-bold">Katalog</a>
+            <a href="#keunggulan" @click="mobMenuOpen = false" class="block text-lg font-bold">Keunggulan</a>
+            <a href="#faq" @click="mobMenuOpen = false" class="block text-lg font-bold">FAQ</a>
+        </div>
+    </nav>
+
+    <main class="pt-16 md:pt-20">
+        <div x-show="currentPage === 'home'" x-cloak>
+            <section class="bg-white py-12 md:py-24">
+                <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+                    <div data-aos="fade-right">
+                        <span class="text-primary font-bold text-sm tracking-widest uppercase mb-4 block">New Season 2026</span>
+                        <h2 class="text-4xl md:text-7xl font-extrabold text-secondary leading-tight mb-6 tracking-tighter">Gaya Baru,<br><span class="text-primary">Aturan Baru.</span></h2>
+                        <p class="text-slate-500 mb-8 max-w-sm">Koleksi terbaik untuk pria & wanita aktif yang mengutamakan kualitas bahan premium dan desain minimalis.</p>
+                        <a href="#produk" class="inline-flex items-center gap-3 px-8 py-4 bg-primary text-white rounded-2xl font-bold hover:gap-5 transition-all shadow-lg shadow-blue-200">Belanja Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="relative" data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800" class="rounded-[3rem] shadow-2xl object-cover h-[400px] md:h-[600px] w-full">
+                    </div>
+                </div>
+            </section>
+
+            <section id="keunggulan" class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h3 class="text-3xl md:text-5xl font-extrabold mb-4">Mengapa Memilih ANVI?</h3>
+                        <p class="text-slate-500">Kami memberikan kualitas yang tidak akan Anda temukan di tempat lain.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-10 bg-slate-50 rounded-[3rem] transition hover:bg-white hover:shadow-xl border border-transparent hover:border-slate-100 group" data-aos="fade-up">
+                            <div class="w-16 h-16 bg-blue-100 text-primary rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition"><i class="fa-solid fa-shield-heart"></i></div>
+                            <h4 class="text-xl font-bold mb-3">Kualitas Premium</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">Setiap produk melalui 3 tahap QC ketat untuk memastikan bahan tidak luntur dan jahitan rapi.</p>
+                        </div>
+                        <div class="p-10 bg-slate-50 rounded-[3rem] transition hover:bg-white hover:shadow-xl border border-transparent hover:border-slate-100 group" data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition"><i class="fa-solid fa-truck-fast"></i></div>
+                            <h4 class="text-xl font-bold mb-3">Pengiriman Cepat</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">Order sebelum jam 16.00 WIB akan dikirim di hari yang sama. Tersedia pengiriman instan.</p>
+                        </div>
+                        <div class="p-10 bg-slate-50 rounded-[3rem] transition hover:bg-white hover:shadow-xl border border-transparent hover:border-slate-100 group" data-aos="fade-up" data-aos-delay="200">
+                            <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition"><i class="fa-solid fa-rotate"></i></div>
+                            <h4 class="text-xl font-bold mb-3">Garansi Tukar</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">Ukuran tidak pas? Tenang, Anda bisa menukar ukuran maksimal 3 hari setelah barang diterima.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 bg-secondary text-white overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h3 class="text-3xl md:text-5xl font-extrabold mb-4">Cara Pesan Mudah</h3>
+                        <p class="text-slate-400">Ikuti 4 langkah sederhana untuk mendapatkan produk impianmu.</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 relative">
+                        <div class="text-center group" data-aos="zoom-in">
+                            <div class="w-20 h-20 bg-white/10 backdrop-blur-lg rounded-full flex items-center justify-center text-2xl font-black mx-auto mb-6 border border-white/20 group-hover:bg-primary transition">1</div>
+                            <h5 class="font-bold mb-2">Pilih Produk</h5>
+                            <p class="text-xs text-slate-400">Pilih item favorit & tentukan ukuran Anda.</p>
+                        </div>
+                        <div class="text-center group" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="w-20 h-20 bg-white/10 backdrop-blur-lg rounded-full flex items-center justify-center text-2xl font-black mx-auto mb-6 border border-white/20 group-hover:bg-primary transition">2</div>
+                            <h5 class="font-bold mb-2">Isi Data</h5>
+                            <p class="text-xs text-slate-400">Lengkapi formulir alamat pengiriman.</p>
+                        </div>
+                        <div class="text-center group" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="w-20 h-20 bg-white/10 backdrop-blur-lg rounded-full flex items-center justify-center text-2xl font-black mx-auto mb-6 border border-white/20 group-hover:bg-primary transition">3</div>
+                            <h5 class="font-bold mb-2">Pembayaran</h5>
+                            <p class="text-xs text-slate-400">Transfer ke rekening resmi ANVI FASHION.</p>
+                        </div>
+                        <div class="text-center group" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="w-20 h-20 bg-white/10 backdrop-blur-lg rounded-full flex items-center justify-center text-2xl font-black mx-auto mb-6 border border-white/20 group-hover:bg-primary transition">4</div>
+                            <h5 class="font-bold mb-2">Konfirmasi WA</h5>
+                            <p class="text-xs text-slate-400">Kirim bukti & barang segera dikirim!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="produk" class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+                        <div>
+                            <h3 class="text-3xl font-extrabold tracking-tight">Katalog Produk</h3>
+                            <p class="text-slate-500">Menampilkan koleksi terbaik <span x-text="filteredProducts.length"></span> produk.</p>
+                        </div>
+                        <div class="flex gap-2 overflow-x-auto no-scrollbar w-full md:w-auto">
+                            <template x-for="cat in ['Semua', 'Atasan', 'Celana', 'Aksesoris']">
+                                <button @click="activeCategory = cat" :class="activeCategory === cat ? 'bg-primary text-white shadow-lg' : 'bg-white text-slate-600'" class="px-6 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap shadow-sm" x-text="cat"></button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                        <template x-for="product in filteredProducts" :key="product.id">
+                            <div @click="openDetail(product)" class="bg-white p-2 md:p-4 rounded-[2.5rem] group cursor-pointer hover:shadow-2xl transition-all duration-500 border border-slate-100">
+                                <div class="relative aspect-[4/5] rounded-[2rem] overflow-hidden bg-slate-100 mb-4">
+                                    <img :src="product.img" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                                    <div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-primary" x-text="product.category"></div>
+                                </div>
+                                <div class="px-2 pb-2 text-center md:text-left">
+                                    <h5 class="font-bold text-sm md:text-base line-clamp-1 mb-1" x-text="product.name"></h5>
+                                    <p class="text-primary font-black text-base md:text-xl" x-text="formatRupiah(product.price)"></p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faq" class="py-20 bg-white">
+                <div class="max-w-3xl mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <h3 class="text-3xl font-extrabold mb-4">Pertanyaan Populer</h3>
+                        <p class="text-slate-500 text-sm">Masih bingung? Mungkin ini membantu Anda.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <template x-for="(faq, index) in faqs" :key="index">
+                            <div class="border border-slate-100 rounded-3xl overflow-hidden">
+                                <button @click="faqOpen === index ? faqOpen = null : faqOpen = index" class="w-full flex justify-between items-center p-6 text-left hover:bg-slate-50 transition">
+                                    <span class="font-bold text-slate-700" x-text="faq.q"></span>
+                                    <i class="fa-solid transition-transform duration-300" :class="faqOpen === index ? 'fa-minus rotate-180 text-primary' : 'fa-plus'"></i>
+                                </button>
+                                <div x-show="faqOpen === index" x-collapse x-cloak class="p-6 pt-0 text-sm text-slate-500 leading-relaxed bg-slate-50/50">
+                                    <span x-text="faq.a"></span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lokasi" class="py-20 bg-slate-50 border-t">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="grid md:grid-cols-3 gap-10 items-center">
+                        <div class="md:col-span-1">
+                            <h3 class="text-3xl font-extrabold mb-6 leading-tight">Mampir Ke Galeri<br>Offline Kami</h3>
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary shadow-sm shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                                    <div>
+                                        <p class="font-bold">Alamat Utama</p>
+                                        <p class="text-sm text-slate-500">Jl. Fashion Avenue No. 123, Jakarta Selatan</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-green-600 shadow-sm shrink-0"><i class="fa-solid fa-clock"></i></div>
+                                    <div>
+                                        <p class="font-bold">Jam Operasional</p>
+                                        <p class="text-sm text-slate-500">Buka Setiap Hari: 10.00 - 21.00 WIB</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2">
+                            <div class="rounded-[3rem] overflow-hidden shadow-2xl h-[400px] border-[12px] border-white">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15863.601550974865!2d106.80908126861858!3d-6.210741275812929!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3fb40590309%3A0x696b055376a4455b!2sPacific%20Place!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div x-show="currentPage === 'checkout'" x-cloak class="py-10 bg-slate-50 min-h-screen">
+            <div class="max-w-4xl mx-auto px-4">
+                <button @click="goToPage('home')" class="mb-6 flex items-center text-sm font-bold text-slate-500"><i class="fa-solid fa-arrow-left mr-2"></i> Kembali Belanja</button>
+                <div class="bg-white p-8 rounded-[3rem] shadow-sm">
+                    <h4 class="text-2xl font-black mb-8">Informasi Pesanan</h4>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <input type="text" x-model="userData.name" placeholder="Nama Lengkap" class="w-full p-4 bg-slate-50 rounded-2xl outline-none focus:ring-2 focus:ring-primary border-transparent border focus:bg-white transition">
+                            <input type="number" x-model="userData.phone" placeholder="No. WhatsApp (Contoh: 0812...)" class="w-full p-4 bg-slate-50 rounded-2xl outline-none focus:ring-2 focus:ring-primary border-transparent border focus:bg-white transition">
+                            <textarea x-model="userData.address" placeholder="Alamat Pengiriman Lengkap" rows="4" class="w-full p-4 bg-slate-50 rounded-2xl outline-none focus:ring-2 focus:ring-primary border-transparent border focus:bg-white transition"></textarea>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-[2rem]">
+                            <p class="text-xs font-black uppercase text-slate-400 mb-4 tracking-widest">Ringkasan Belanja</p>
+                            <div class="space-y-3 mb-6">
+                                <template x-for="item in cart" :key="item.cartId">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-slate-600" x-text="item.name + ' (' + item.size + ') x' + item.quantity"></span>
+                                        <span class="font-bold" x-text="formatRupiah(item.price * item.quantity)"></span>
+                                    </div>
+                                </template>
+                                <div class="flex justify-between text-sm border-t border-slate-200 pt-3">
+                                    <span class="text-slate-500 italic">Ongkir Flat (Nasional)</span>
+                                    <span class="font-bold">Rp 20.000</span>
+                                </div>
+                                <div class="border-t border-slate-200 pt-4 flex justify-between font-black text-xl">
+                                    <span>Total Bayar</span>
+                                    <span class="text-primary" x-text="formatRupiah(cartTotal + 20000)"></span>
+                                </div>
+                            </div>
+                            <button @click="processPayment()" class="w-full py-4 bg-primary text-white rounded-2xl font-bold shadow-lg shadow-blue-200 hover:scale-[1.02] active:scale-95 transition-all">Lanjut Pembayaran</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div x-show="detailOpen" x-cloak class="fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" @click="detailOpen = false"></div>
+        <div class="mobile-bottom-sheet bg-white w-full max-w-4xl relative z-10 md:rounded-[32px] shadow-2xl overflow-hidden" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="translate-y-full md:translate-y-0 md:scale-90" x-transition:enter-end="translate-y-0 md:scale-100">
+            <button @click="detailOpen = false" class="absolute top-4 right-4 z-20 w-10 h-10 bg-white/90 rounded-full flex items-center justify-center shadow-lg"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-scroll-area flex flex-col md:flex-row">
+                <div class="w-full md:w-1/2 aspect-[4/5] md:aspect-square overflow-hidden bg-slate-100">
+                    <img :src="selectedProduct?.img" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full md:w-1/2 p-6 md:p-12 flex flex-col">
+                    <span class="text-primary font-bold text-xs uppercase mb-2" x-text="selectedProduct?.category"></span>
+                    <h3 class="text-2xl md:text-4xl font-extrabold mb-2" x-text="selectedProduct?.name"></h3>
+                    <p class="text-2xl font-black text-primary mb-8" x-text="formatRupiah(selectedProduct?.price)"></p>
+                    
+                    <div class="mb-8">
+                        <p class="text-[10px] font-black uppercase text-slate-400 mb-3 tracking-widest">Pilih Ukuran Anda</p>
+                        <div class="flex gap-2">
+                            <template x-for="size in ['S', 'M', 'L', 'XL']">
+                                <button @click="selectedSize = size" :class="selectedSize === size ? 'bg-primary text-white scale-110 shadow-lg' : 'bg-slate-100 text-slate-600'" class="w-12 h-12 rounded-2xl font-bold transition-all" x-text="size"></button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-500 text-sm leading-relaxed mb-10">Koleksi eksklusif ANVI Fashion. Dibuat dengan katun 100% yang sangat nyaman dan pola jahitan modern fit.</p>
+                    <button @click="addToCart(selectedProduct, selectedSize); detailOpen = false" class="w-full py-5 bg-primary text-white rounded-[2rem] font-bold mt-auto active:scale-95 transition-transform shadow-lg shadow-blue-100">Tambahkan Ke Tas</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div x-show="cartOpen" x-cloak class="fixed inset-0 z-[100]">
+        <div class="absolute inset-0 bg-black/60" @click="cartOpen = false"></div>
+        <div class="absolute inset-y-0 right-0 w-full max-w-sm bg-white p-6 shadow-2xl flex flex-col" x-transition:enter="transform transition duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-2xl font-extrabold">Tas Belanja</h2>
+                <button @click="cartOpen = false" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
+            </div>
+            <div class="flex-grow overflow-y-auto space-y-6 no-scrollbar">
+                <template x-show="cart.length === 0">
+                    <div class="text-center py-20">
+                        <i class="fa-solid fa-bag-shopping text-5xl text-slate-200 mb-4"></i>
+                        <p class="text-slate-400 font-bold">Tas masih kosong</p>
+                    </div>
+                </template>
+                <template x-for="item in cart" :key="item.cartId">
+                    <div class="flex gap-4 p-4 bg-slate-50 rounded-3xl">
+                        <img :src="item.img" class="w-20 h-24 rounded-2xl object-cover shrink-0">
+                        <div class="flex-grow">
+                            <p class="font-bold text-sm" x-text="item.name"></p>
+                            <p class="text-[10px] text-slate-400 mb-2">Size: <span x-text="item.size"></span></p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center bg-white rounded-xl px-2 border border-slate-200">
+                                    <button @click="updateQuantity(item.cartId, -1)" class="p-1 px-2 font-bold">-</button>
+                                    <span class="px-3 text-xs font-black" x-text="item.quantity"></span>
+                                    <button @click="updateQuantity(item.cartId, 1)" class="p-1 px-2 font-bold">+</button>
+                                </div>
+                                <span class="font-black text-sm text-primary" x-text="formatRupiah(item.price * item.quantity)"></span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <div class="pt-6 border-t mt-6" x-show="cart.length > 0">
+                <div class="flex justify-between font-black text-xl mb-6"><span>Subtotal</span><span x-text="formatRupiah(cartTotal)"></span></div>
+                <button @click="goToPage('checkout'); cartOpen = false" class="w-full py-5 bg-primary text-white rounded-[2rem] font-bold shadow-xl">Proses Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div x-show="payModal" x-cloak class="fixed inset-0 z-[110] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" @click="payModal = false"></div>
+        <div class="bg-white rounded-[3rem] max-w-md w-full p-10 relative z-10 text-center" x-transition:enter="transition duration-300 transform scale-90 opacity-0" x-transition:enter-end="scale-100 opacity-100">
+            <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-8 text-4xl shadow-lg shadow-green-100"><i class="fa-solid fa-check-double"></i></div>
+            <h3 class="text-3xl font-black mb-2">Hampir Selesai!</h3>
+            <p class="text-slate-500 text-sm mb-8">Silakan selesaikan pembayaran agar pesanan segera kami kirim.</p>
+            <div class="bg-slate-50 p-8 rounded-[2rem] mb-8 border-2 border-dashed border-slate-200">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2">Bank Transfer (BCA)</p>
+                <p class="text-2xl font-black text-secondary tracking-widest">1234 5678 90</p>
+                <p class="text-xs font-bold text-primary mt-2 uppercase">A/N ANVI FASHION GROUP</p>
+            </div>
+            <button @click="sendToWA()" class="w-full py-5 bg-[#25D366] text-white rounded-[2rem] font-bold flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Konfirmasi Pembayaran
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function shopApp() {
+            return {
+                currentPage: 'home',
+                mobMenuOpen: false,
+                cartOpen: false,
+                detailOpen: false,
+                payModal: false,
+                faqOpen: null,
+                activeCategory: 'Semua',
+                selectedProduct: null,
+                selectedSize: 'M',
+                userData: { name: '', phone: '', address: '' },
+                cart: [],
+
+                // Daftar FAQ
+                faqs: [
+                    { q: "Apakah bisa tukar ukuran?", a: "Tentu! Kami memberikan garansi tukar ukuran maksimal 3 hari setelah barang diterima. Pastikan label harga masih terpasang dan baju belum dicuci." },
+                    { q: "Berapa lama waktu pengiriman?", a: "Untuk wilayah Jabodetabek biasanya 1-2 hari kerja. Luar pulau Jawa berkisar 3-5 hari kerja tergantung ekspedisi yang Anda pilih." },
+                    { q: "Metode pembayaran apa saja yang tersedia?", a: "Saat ini kami fokus pada transfer bank (BCA) untuk memastikan verifikasi manual yang lebih cepat via WhatsApp." },
+                    { q: "Apakah bahannya menyusut setelah dicuci?", a: "Tidak. Kami menggunakan bahan pre-shrunk cotton premium yang sudah diproses agar ukuran tetap stabil meskipun dicuci berkali-kali." }
+                ],
+
+                // Data Produk
+                products: [
+                    { id: 1, name: 'Premium Oversize Tee', category: 'Atasan', price: 149000, img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500' },
+                    { id: 2, name: 'Slim Fit Chino', category: 'Celana', price: 299000, img: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500' },
+                    { id: 3, name: 'Vintage Denim Jacket', category: 'Atasan', price: 450000, img: 'https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?w=500' },
+                    { id: 4, name: 'Classic Leather Watch', category: 'Aksesoris', price: 599000, img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500' },
+                    { id: 5, name: 'Urban Cargo Pants', category: 'Celana', price: 349000, img: 'https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=500' },
+                    { id: 6, name: 'Flannel Tartan Shirt', category: 'Atasan', price: 225000, img: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500' },
+                    { id: 7, name: 'Silver Chain Necklace', category: 'Aksesoris', price: 125000, img: 'https://images.unsplash.com/photo-1515562141207-7a18b5ce7142?w=500' },
+                    { id: 8, name: 'Bomber Flight Jacket', category: 'Atasan', price: 489000, img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500' },
+                    { id: 9, name: 'Bermuda Shorts', category: 'Celana', price: 175000, img: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500' },
+                    { id: 10, name: 'Minimalist Tote Bag', category: 'Aksesoris', price: 89000, img: 'https://images.unsplash.com/photo-1544816153-12ad5d714481?w=500' },
+                    { id: 11, name: 'Linen Summer Shirt', category: 'Atasan', price: 275000, img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500' },
+                    { id: 12, name: 'Distressed Blue Jeans', category: 'Celana', price: 399000, img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=500' },
+                    { id: 13, name: 'Polarized Sunglasses', category: 'Aksesoris', price: 215000, img: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500' },
+                    { id: 14, name: 'Knitted Crewneck', category: 'Atasan', price: 325000, img: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=500' },
+                    { id: 15, name: 'Jogger Tech-Wear', category: 'Celana', price: 425000, img: 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=500' },
+                    { id: 16, name: 'Bucket Hat Canvas', category: 'Aksesoris', price: 95000, img: 'https://images.unsplash.com/photo-1576828831022-ae41d4565369?w=500' },
+                    { id: 17, name: 'Polo Performance', category: 'Atasan', price: 199000, img: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500' },
+                    { id: 18, name: 'Pleated Trousers', category: 'Celana', price: 315000, img: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500' },
+                    { id: 19, name: 'Leather Belt Brown', category: 'Aksesoris', price: 155000, img: 'https://images.unsplash.com/photo-1624222247344-550fb8ec973d?w=500' }
+                ],
+
+                init() { AOS.init({ once: true, duration: 800 }); },
+                get filteredProducts() { return this.activeCategory === 'Semua' ? this.products : this.products.filter(p => p.category === this.activeCategory); },
+                get cartTotal() { return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0); },
+                get cartItemCount() { return this.cart.reduce((sum, item) => sum + item.quantity, 0); },
+                goToPage(page) { this.currentPage = page; window.scrollTo({ top: 0, behavior: 'smooth' }); },
+                formatRupiah(number) { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number); },
+                openDetail(product) { this.selectedProduct = product; this.selectedSize = 'M'; this.detailOpen = true; },
+                addToCart(product, size = 'M') {
+                    const cartId = `${product.id}-${size}`;
+                    const existing = this.cart.find(item => item.cartId === cartId);
+                    if (existing) { existing.quantity++; } else { this.cart.push({ ...product, cartId, size, quantity: 1 }); }
+                    this.cartOpen = true;
+                },
+                updateQuantity(cartId, change) {
+                    const item = this.cart.find(i => i.cartId === cartId);
+                    if (item) { item.quantity += change; if (item.quantity <= 0) this.removeFromCart(cartId); }
+                },
+                removeFromCart(cartId) { this.cart = this.cart.filter(i => i.cartId !== cartId); },
+                processPayment() {
+                    if(!this.userData.name || !this.userData.phone || !this.userData.address) { alert('Harap isi semua data pengiriman!'); return; }
+                    this.payModal = true;
+                },
+                sendToWA() {
+                    const phoneAdmin = "6288220007296";
+                    let msg = `*KONFIRMASI PESANAN - ANVI FASHION*\n--------------------------------\n`;
+                    msg += `Nama: ${this.userData.name}\n`;
+                    msg += `No. WA: ${this.userData.phone}\n`;
+                    msg += `Alamat: ${this.userData.address}\n\n`;
+                    msg += `*Daftar Belanja:*\n`;
+                    this.cart.forEach(i => msg += `- ${i.name} (${i.size}) x${i.quantity} = ${this.formatRupiah(i.price * i.quantity)}\n`);
+                    msg += `\n*Total Bayar: ${this.formatRupiah(this.cartTotal + 20000)}* (Incl. Ongkir)\n`;
+                    msg += `--------------------------------\n_Mohon lampirkan bukti transfer setelah pesan ini._`;
+                    
+                    window.open(`https://wa.me/${phoneAdmin}?text=${encodeURIComponent(msg)}`, '_blank');
+                    this.cart = []; this.payModal = false; this.goToPage('home');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
